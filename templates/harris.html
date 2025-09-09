@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Harris Corner Detection - Group 4 CV Demos</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/elearning-style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <nav class="navbar">
+                <a href="/" class="logo">CV <span>Demos</span></a>
+                <div class="nav-links">
+                    <a href="/" class="nav-link">Home</a>
+                    <a href="/harris" class="nav-link active">Harris Corner</a>
+                    <a href="/sift-orb" class="nav-link">SIFT vs ORB</a>
+                    <a href="/hog" class="nav-link">HOG Detection</a>
+                    <a href="/comparison" class="nav-link">Comparison</a>
+                </div>
+                <button class="mobile-menu-btn">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            <section class="section">
+                <h1 class="section-title">Harris Corner Detection</h1>
+                
+                <div class="demo-card">
+                    <h2 class="demo-card-title">About Harris Corner Detection</h2>
+                    <div class="demo-card-content">
+                        <p>The Harris Corner Detector is a corner detection operator that is commonly used in computer vision algorithms to extract corners and infer features of an image. It works by detecting significant changes in intensity in all directions at a point, which indicates a corner.</p>
+                        
+                        <h3>How it works:</h3>
+                        <ol>
+                            <li>Compute the gradient of the image in x and y directions</li>
+                            <li>For each pixel, consider a window around it</li>
+                            <li>Calculate the sum of squared differences (SSD) for shifts in all directions</li>
+                            <li>Use a score function to determine if the pixel is a corner, edge, or flat region</li>
+                        </ol>
+                        
+                        <h3>Characteristics:</h3>
+                        <ul>
+                            <li>Finds corners using intensity changes</li>
+                            <li>Not scale-invariant, but fast and foundational</li>
+                            <li>Use cases: tracking, old-school computer vision</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="demo-card">
+                    <h2 class="demo-card-title">Try the Demo</h2>
+                    <div class="demo-card-content">
+                        <p>Upload an image to see Harris Corner Detection in action. The algorithm will detect corners in your image and mark them with red dots.</p>
+                        
+                        <form method="POST" enctype="multipart/form-data" class="demo-form">
+                            <div class="form-group">
+                                <label for="file" class="form-label">Choose an image:</label>
+                                <input class="form-control" type="file" id="file" name="file" accept="image/*">
+                            </div>
+                            <button type="submit" class="btn-demo">Run Harris Detector</button>
+                        </form>
+                        
+                        {% if original_image and result_image %}
+                        <div class="demo-results">
+                            <div class="result-column">
+                                <h3>Original Image</h3>
+                                <img src="{{ url_for('static', filename=original_image) }}" class="result-image" alt="Original">
+                            </div>
+                            <div class="result-column">
+                                <h3>Harris Corners Detected</h3>
+                                <img src="{{ url_for('static', filename=result_image) }}" class="result-image" alt="Harris Result">
+                            </div>
+                        </div>
+                        {% endif %}
+                    </div>
+                </div>
+                
+                <div class="demo-card">
+                    <h2 class="demo-card-title">Tips for Best Results</h2>
+                    <div class="demo-card-content">
+                        <ul>
+                            <li>Use images with clear corners like architectural photos</li>
+                            <li>Images with high contrast work better</li>
+                            <li>Textures and patterns may produce many detected corners</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <script src="{{ url_for('static', filename='js/elearning-script.js') }}"></script>
+</body>
+</html>

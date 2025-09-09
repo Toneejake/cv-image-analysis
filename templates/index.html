@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Group 4: Feature Detectors & Descriptors</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/elearning-style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <nav class="navbar">
+                <a href="/" class="logo">CV <span>Demos</span></a>
+                <div class="nav-links">
+                    <a href="/" class="nav-link active">Home</a>
+                    <a href="/harris" class="nav-link">Harris Corner</a>
+                    <a href="/sift-orb" class="nav-link">SIFT vs ORB</a>
+                    <a href="/hog" class="nav-link">HOG Detection</a>
+                    <a href="/comparison" class="nav-link">Comparison</a>
+                </div>
+                <button class="mobile-menu-btn">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            <section class="section">
+                <h1 class="section-title">Computer Vision Feature Detectors & Descriptors</h1>
+                
+                <div class="demo-card">
+                    <h2 class="demo-card-title">What are Feature Detectors & Descriptors?</h2>
+                    <div class="demo-card-content">
+                        <p>In computer vision, feature detection and description is a fundamental task that involves identifying distinctive points or regions in images that can be used for various applications such as object recognition, image matching, and 3D reconstruction.</p>
+                        
+                        <h3>Feature Detectors</h3>
+                        <p>Find points of interest in an image, such as corners, edges, or blobs. These points are typically characterized by significant changes in intensity or texture.</p>
+                        
+                        <h3>Feature Descriptors</h3>
+                        <p>Provide a numerical representation of the appearance of these detected features, allowing for comparison between features in different images.</p>
+                        
+                        <h3>Why They Matter</h3>
+                        <ul>
+                            <li><strong>Image Matching:</strong> Finding corresponding points between images</li>
+                            <li><strong>Object Recognition:</strong> Identifying objects regardless of position, scale, or orientation</li>
+                            <li><strong>Augmented Reality:</strong> Overlaying virtual objects on real-world scenes</li>
+                            <li><strong>Robotics:</strong> Navigation and object manipulation</li>
+                            <li><strong>Image Stitching:</strong> Creating panoramas from multiple images</li>
+                        </ul>
+                    </div>
+                
+                <div class="demo-card">
+                    <h2 class="demo-card-title">Explore Our Demos</h2>
+                    <div class="demo-card-content">
+                        <p>Upload your own images to see how these algorithms work in real-time. Each demo page allows you to upload an image and see the results of the feature detection algorithms.</p>
+                        
+                        <div class="demo-links">
+                            <a href="/harris" class="btn-demo">Harris Corner Detection</a>
+                            <a href="/sift-orb" class="btn-demo">SIFT vs ORB Comparison</a>
+                            <a href="/hog" class="btn-demo">HOG Detection</a>
+                            <a href="/comparison" class="btn-demo">Algorithm Comparison</a>
+                        </div>
+                        
+                        <h3>Try different types of images:</h3>
+                        <ul>
+                            <li>Architectural images for corner detection</li>
+                            <li>Textures and patterns for descriptor comparison</li>
+                            <li>Images with people for HOG detection</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <script src="{{ url_for('static', filename='js/elearning-script.js') }}"></script>
+</body>
+</html>

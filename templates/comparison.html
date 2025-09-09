@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Algorithm Comparison - Group 4 CV Demos</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/elearning-style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <nav class="navbar">
+                <a href="/" class="logo">CV <span>Demos</span></a>
+                <div class="nav-links">
+                    <a href="/" class="nav-link">Home</a>
+                    <a href="/harris" class="nav-link">Harris Corner</a>
+                    <a href="/sift-orb" class="nav-link">SIFT vs ORB</a>
+                    <a href="/hog" class="nav-link">HOG Detection</a>
+                    <a href="/comparison" class="nav-link active">Comparison</a>
+                </div>
+                <button class="mobile-menu-btn">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            <section class="section">
+                <h1 class="section-title">Algorithm Comparison</h1>
+                
+                <div class="demo-card">
+                    <h2 class="demo-card-title">When to Use What?</h2>
+                    <div class="demo-card-content">
+                        <p>Each feature detection and description algorithm has its strengths and weaknesses. Understanding these characteristics will help you choose the right algorithm for your specific application.</p>
+                    </div>
+                </div>
+
+                <div class="demo-card">
+                    <h2 class="demo-card-title">Algorithm Comparison Table</h2>
+                    <div class="demo-card-content">
+                        <table class="comparison-table">
+                            <thead>
+                                <tr>
+                                    <th>Algorithm</th>
+                                    <th>Type</th>
+                                    <th>Scale Inv?</th>
+                                    <th>Rotation Inv?</th>
+                                    <th>Speed</th>
+                                    <th>Best For</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Harris</td>
+                                    <td>Detector</td>
+                                    <td>❌</td>
+                                    <td>✅</td>
+                                    <td class="speed-fast">⚡ Fast</td>
+                                    <td>Corners, tracking</td>
+                                </tr>
+                                <tr>
+                                    <td>SIFT</td>
+                                    <td>Det + Desc</td>
+                                    <td>✅</td>
+                                    <td>✅</td>
+                                    <td class="speed-slow">🐢 Slow</td>
+                                    <td>High accuracy matching</td>
+                                </tr>
+                                <tr>
+                                    <td>SURF</td>
+                                    <td>Det + Desc</td>
+                                    <td>✅</td>
+                                    <td>✅</td>
+                                    <td class="speed-medium">🐇 Medium</td>
+                                    <td>Faster SIFT</td>
+                                </tr>
+                                <tr>
+                                    <td>ORB</td>
+                                    <td>Det + Desc</td>
+                                    <td>✅</td>
+                                    <td>✅</td>
+                                    <td class="speed-fast">⚡⚡ Fast</td>
+                                    <td>Real-time, mobile</td>
+                                </tr>
+                                <tr>
+                                    <td>HOG</td>
+                                    <td>Descriptor</td>
+                                    <td>❌</td>
+                                    <td>❌</td>
+                                    <td class="speed-medium">🐇 Medium</td>
+                                    <td>Object detection</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="demo-card">
+                    <h2 class="demo-card-title">Quick Decision Guide</h2>
+                    <div class="demo-card-content">
+                        <ol>
+                            <li><strong>Need to detect corners only?</strong> → Use Harris Corner Detector</li>
+                            <li><strong>Need high accuracy matching?</strong> → Use SIFT (if patent restrictions allow)</li>
+                            <li><strong>Need real-time performance?</strong> → Use ORB</li>
+                            <li><strong>Detecting specific objects like people?</strong> → Use HOG</li>
+                            <li><strong>Need a balance of speed and accuracy?</strong> → Use SURF or ORB</li>
+                        </ol>
+                    </div>
+                </div>
+
+                <div class="demo-card">
+                    <h2 class="demo-card-title">Application-Specific Recommendations</h2>
+                    <div class="demo-card-content">
+                        <div style="display: grid; grid-template-columns: 1fr; gap: 32px; margin: 32px 0;">
+                            <div>
+                                <h3>Augmented Reality</h3>
+                                <p>ORB is typically preferred due to its speed and real-time capabilities, which are crucial for AR applications.</p>
+                            </div>
+                            <div>
+                                <h3>Academic Research</h3>
+                                <p>SIFT is often used for its robustness and high accuracy, especially when comparing results across different studies.</p>
+                            </div>
+                        </div>
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 32px; margin: 32px 0;">
+                            <div>
+                                <h3>Robotics</h3>
+                                <p>ORB or FAST features are commonly used for SLAM (Simultaneous Localization and Mapping) due to their speed.</p>
+                            </div>
+                            <div>
+                                <h3>Security/CCTV</h3>
+                                <p>HOG is widely used for pedestrian detection in surveillance systems.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <script src="{{ url_for('static', filename='js/elearning-script.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SIFT vs ORB Comparison - Group 4 CV Demos</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/elearning-style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <nav class="navbar">
+                <a href="/" class="logo">CV <span>Demos</span></a>
+                <div class="nav-links">
+                    <a href="/" class="nav-link">Home</a>
+                    <a href="/harris" class="nav-link">Harris Corner</a>
+                    <a href="/sift-orb" class="nav-link active">SIFT vs ORB</a>
+                    <a href="/hog" class="nav-link">HOG Detection</a>
+                    <a href="/comparison" class="nav-link">Comparison</a>
+                </div>
+                <button class="mobile-menu-btn">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            <section class="section">
+                <h1 class="section-title">SIFT vs ORB Comparison</h1>
+                
+                <div class="demo-card">
+                    <h2 class="demo-card-title">SIFT vs ORB: Accuracy vs Speed</h2>
+                    <div class="demo-card-content">
+                        <p>Both SIFT (Scale-Invariant Feature Transform) and ORB (Oriented FAST and Rotated BRIEF) are algorithms used for detecting and describing local features in images. However, they have different characteristics that make them suitable for different applications.</p>
+                        
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 32px; margin: 32px 0;">
+                            <div>
+                                <h3>SIFT</h3>
+                                <ul>
+                                    <li>Slow but very robust</li>
+                                    <li>Patented algorithm</li>
+                                    <li>Scale and rotation invariant</li>
+                                    <li>Excellent for high accuracy matching</li>
+                                </ul>
+                            </div>
+                            <div>
+                                <h3>ORB</h3>
+                                <ul>
+                                    <li>Fast and efficient</li>
+                                    <li>Open-source and free to use</li>
+                                    <li>Scale and rotation invariant</li>
+                                    <li>Good for real-time applications</li>
+                                </ul>
+                            </div>
+                        
+                        <p>Both algorithms perform detection and description of features, but they use different approaches:</p>
+                        <ul>
+                            <li><strong>SIFT</strong> uses a complex multi-scale approach to detect keypoints and a gradient-based descriptor</li>
+                            <li><strong>ORB</strong> combines the FAST keypoint detector with the BRIEF descriptor, adding orientation and rotation invariance</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="demo-card">
+                    <h2 class="demo-card-title">Try the Comparison</h2>
+                    <div class="demo-card-content">
+                        <p>Upload an image to see both SIFT and ORB feature detection side-by-side. You'll be able to compare how each algorithm detects and describes features in your image.</p>
+                        
+                        <form method="POST" enctype="multipart/form-data" class="demo-form">
+                            <div class="form-group">
+                                <label for="file" class="form-label">Choose an image:</label>
+                                <input class="form-control" type="file" id="file" name="file" accept="image/*">
+                            </div>
+                            <button type="submit" class="btn-demo">Compare SIFT vs ORB</button>
+                        </form>
+                        
+                        {% if original_image and sift_image and orb_image %}
+                        <div class="demo-results">
+                            <div class="result-column">
+                                <h3>Original Image</h3>
+                                <img src="{{ url_for('static', filename=original_image) }}" class="result-image" alt="Original">
+                            </div>
+                            <div class="result-column">
+                                <h3>SIFT Features</h3>
+                                <img src="{{ url_for('static', filename=sift_image) }}" class="result-image" alt="SIFT Result">
+                            </div>
+                            <div class="result-column">
+                                <h3>ORB Features</h3>
+                                <img src="{{ url_for('static', filename=orb_image) }}" class="result-image" alt="ORB Result">
+                            </div>
+                        </div>
+                        {% endif %}
+                    </div>
+                </div>
+                
+                <div class="demo-card">
+                    <h2 class="demo-card-title">When to Use Each</h2>
+                    <div class="demo-card-content">
+                        <ul>
+                            <li><strong>Use SIFT</strong> when accuracy is more important than speed, such as in academic research or high-precision applications</li>
+                            <li><strong>Use ORB</strong> when you need real-time performance or are working with computational constraints</li>
+                            <li>Both work well for general feature matching tasks</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <script src="{{ url_for('static', filename='js/elearning-script.js') }}"></script>
+</body>
+</html>

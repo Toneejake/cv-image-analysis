@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HOG Detection - Group 4 CV Demos</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/elearning-style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <nav class="navbar">
+                <a href="/" class="logo">CV <span>Demos</span></a>
+                <div class="nav-links">
+                    <a href="/" class="nav-link">Home</a>
+                    <a href="/harris" class="nav-link">Harris Corner</a>
+                    <a href="/sift-orb" class="nav-link">SIFT vs ORB</a>
+                    <a href="/hog" class="nav-link active">HOG Detection</a>
+                    <a href="/comparison" class="nav-link">Comparison</a>
+                </div>
+                <button class="mobile-menu-btn">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            <section class="section">
+                <h1 class="section-title">HOG Detection</h1>
+                
+                <div class="demo-card">
+                    <h2 class="demo-card-title">What is HOG Detection?</h2>
+                    <div class="demo-card-content">
+                        <p>HOG (Histogram of Oriented Gradients) is a feature descriptor used in computer vision and image processing for object detection. Unlike keypoint detectors that find specific points of interest, HOG describes regions of an image based on the distribution of gradient orientations.</p>
+                        
+                        <h3>How it works:</h3>
+                        <ol>
+                            <li>Divides the image into small connected regions called cells</li>
+                            <li>For each cell, calculates a histogram of gradient directions</li>
+                            <li>Combines these histograms to create a feature vector for the entire image</li>
+                            <li>Uses this vector for object detection, typically with a classifier</li>
+                        </ol>
+                        
+                        <h3>Characteristics:</h3>
+                        <ul>
+                            <li>Divides image into cells and calculates gradient histograms</li>
+                            <li>Famous for pedestrian detection</li>
+                            <li>Not rotation or scale invariant</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="demo-card">
+                    <h2 class="demo-card-title">Try the Demo</h2>
+                    <div class="demo-card-content">
+                        <p>Upload an image to see HOG pedestrian detection in action. The algorithm will detect people in your image and draw green bounding boxes around them.</p>
+                        <div class="demo-form" style="background-color: #d1ecf1; border: 1px solid #bee5eb; border-radius: 8px; padding: 24px; margin: 24px 0;">
+                            <strong>Note:</strong> This demo uses the default HOG people detector. For best results, try photos with people!
+                        </div>
+                        
+                        <form method="POST" enctype="multipart/form-data" class="demo-form">
+                            <div class="form-group">
+                                <label for="file" class="form-label">Choose an image:</label>
+                                <input class="form-control" type="file" id="file" name="file" accept="image/*">
+                            </div>
+                            <button type="submit" class="btn-demo">Run HOG Detector</button>
+                        </form>
+                        
+                        {% if original_image and result_image %}
+                        <div class="demo-results">
+                            <div class="result-column">
+                                <h3>Original Image</h3>
+                                <img src="{{ url_for('static', filename=original_image) }}" class="result-image" alt="Original">
+                            </div>
+                            <div class="result-column">
+                                <h3>HOG Detection Results</h3>
+                                <img src="{{ url_for('static', filename=result_image) }}" class="result-image" alt="HOG Result">
+                            </div>
+                        </div>
+                        {% endif %}
+                    </div>
+                </div>
+                
+                <div class="demo-card">
+                    <h2 class="demo-card-title">Tips for Best Results</h2>
+                    <div class="demo-card-content">
+                        <ul>
+                            <li>Use images with clear, upright people</li>
+                            <li>Full-body or waist-up shots work best</li>
+                            <li>Group photos may detect multiple people</li>
+                            <li>Side profiles might not be detected as well as front-facing views</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <script src="{{ url_for('static', filename='js/elearning-script.js') }}"></script>
+</body>
+</html>
