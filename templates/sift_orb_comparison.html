@@ -40,30 +40,72 @@
                     <div class="demo-card-content">
                         <p>Both SIFT (Scale-Invariant Feature Transform) and ORB (Oriented FAST and Rotated BRIEF) are algorithms used for detecting and describing local features in images. However, they have different characteristics that make them suitable for different applications.</p>
                         
+                        <h3>SIFT (Scale-Invariant Feature Transform)</h3>
+                        <p>Developed by David Lowe in 199, SIFT is a patented computer vision algorithm that detects and describes local features in images. It's designed to be invariant to image scale, rotation, and partially invariant to illumination changes and affine distortions.</p>
+                        
+                        <h4>SIFT Algorithm Steps:</h4>
+                        <ol>
+                            <li><strong>Scale-space extrema detection:</strong> Identify potential interest points that are invariant to scale and orientation</li>
+                            <li><strong>Keypoint localization:</strong> Accurately locate keypoints and eliminate low-contrast ones</li>
+                            <li><strong>Orientation assignment:</strong> Assign one or more orientations to each keypoint based on local image gradient</li>
+                            <li><strong>Keypoint descriptor:</strong> Generate a descriptor for each keypoint using local image gradients</li>
+                        </ol>
+                        
+                        <div class="demo-illustration">
+                            <img src="{{ url_for('static', filename='images/illustrations/sift_keypoints.png') }}" alt="SIFT Keypoints with Scale and Orientation" class="illustration-image">
+                            <p class="image-caption">SIFT keypoints visualization showing scale circles and orientation arrows</p>
+                        </div>
+                        
+                        <h3>ORB (Oriented FAST and Rotated BRIEF)</h3>
+                        <p>Developed as a free alternative to SIFT and SURF, ORB combines the FAST keypoint detector with the BRIEF descriptor. It's designed to be computationally efficient while maintaining good performance.</p>
+                        
+                        <h4>ORB Components:</h4>
+                        <ul>
+                            <li><strong>FAST keypoint detection:</strong> Uses the FAST corner detector for speed</li>
+                            <li><strong>Orientation compensation:</strong> Adds orientation invariance to FAST keypoints</li>
+                            <li><strong>BRIEF descriptor:</strong> Binary descriptor that is fast to compute and compare</li>
+                            <li><strong>rBRIEF:</strong> Rotated BRIEF for rotation invariance</li>
+                        </ul>
+                        
+                        <div class="demo-illustration">
+                            <img src="{{ url_for('static', filename='images/illustrations/orb_keypoints.png') }}" alt="ORB Keypoints and Descriptors" class="illustration-image">
+                            <p class="image-caption">ORB keypoints visualization showing binary descriptors</p>
+                        </div>
+                        
                         <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 32px; margin: 32px 0;">
                             <div>
-                                <h3>SIFT</h3>
+                                <h3>SIFT Characteristics</h3>
                                 <ul>
-                                    <li>Slow but very robust</li>
-                                    <li>Patented algorithm</li>
-                                    <li>Scale and rotation invariant</li>
-                                    <li>Excellent for high accuracy matching</li>
+                                    <li><strong>Speed:</strong> Slow but very robust</li>
+                                    <li><strong>Licensing:</strong> Patented algorithm (patent expired in 2020)</li>
+                                    <li><strong>Invariance:</strong> Scale and rotation invariant</li>
+                                    <li><strong>Performance:</strong> Excellent for high accuracy matching</li>
+                                    <li><strong>Descriptor:</strong> 128-dimensional floating-point vector</li>
+                                    <li><strong>Use cases:</strong> Academic research, high-precision applications</li>
                                 </ul>
                             </div>
                             <div>
-                                <h3>ORB</h3>
+                                <h3>ORB Characteristics</h3>
                                 <ul>
-                                    <li>Fast and efficient</li>
-                                    <li>Open-source and free to use</li>
-                                    <li>Scale and rotation invariant</li>
-                                    <li>Good for real-time applications</li>
+                                    <li><strong>Speed:</strong> Fast and efficient</li>
+                                    <li><strong>Licensing:</strong> Open-source and free to use</li>
+                                    <li><strong>Invariance:</strong> Scale and rotation invariant</li>
+                                    <li><strong>Performance:</strong> Good for real-time applications</li>
+                                    <li><strong>Descriptor:</strong> 32-dimensional binary string</li>
+                                    <li><strong>Use cases:</strong> Real-time applications, mobile devices</li>
                                 </ul>
                             </div>
                         
+                        <div class="demo-illustration">
+                            <img src="{{ url_for('static', filename='images/illustrations/sift_vs_orb_comparison.png') }}" alt="SIFT vs ORB Feature Matching" class="illustration-image">
+                            <p class="image-caption">Comparison of SIFT (top) and ORB (bottom) feature matching between two images</p>
+                        </div>
+                        
+                        <h3>Computational Differences</h3>
                         <p>Both algorithms perform detection and description of features, but they use different approaches:</p>
                         <ul>
-                            <li><strong>SIFT</strong> uses a complex multi-scale approach to detect keypoints and a gradient-based descriptor</li>
-                            <li><strong>ORB</strong> combines the FAST keypoint detector with the BRIEF descriptor, adding orientation and rotation invariance</li>
+                            <li><strong>SIFT</strong> uses a complex multi-scale approach to detect keypoints and a gradient-based descriptor with 128 dimensions</li>
+                            <li><strong>ORB</strong> combines the FAST keypoint detector with the BRIEF descriptor, adding orientation and rotation invariance while maintaining computational efficiency</li>
                         </ul>
                     </div>
                 </div>

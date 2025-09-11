@@ -251,8 +251,30 @@ header.sticky {
 .result-image {
   width: 100%;
   border: 1px solid #d1d5db;
+ border-radius: 8px;
+  padding: 8px;
+}
+
+/* Illustration styling */
+.demo-illustration {
+  margin: 24px 0;
+  text-align: center;
+}
+
+.illustration-image {
+ max-width: 100%;
+  height: auto;
+  border: 1px solid #d1d5db;
   border-radius: 8px;
   padding: 8px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.image-caption {
+  font-style: italic;
+  color: var(--grey);
+  margin-top: 8px;
+  font-size: 0.9rem;
 }
 
 /* Comparison table */

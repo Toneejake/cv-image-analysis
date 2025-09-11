@@ -38,22 +38,56 @@
                 <div class="demo-card">
                     <h2 class="demo-card-title">What is HOG Detection?</h2>
                     <div class="demo-card-content">
-                        <p>HOG (Histogram of Oriented Gradients) is a feature descriptor used in computer vision and image processing for object detection. Unlike keypoint detectors that find specific points of interest, HOG describes regions of an image based on the distribution of gradient orientations.</p>
+                        <p>HOG (Histogram of Oriented Gradients) is a feature descriptor used in computer vision and image processing for object detection. Unlike keypoint detectors that find specific points of interest, HOG describes regions of an image based on the distribution of gradient orientations. It was developed by Navneet Dalal and Bill Triggs in 2005 and became particularly famous for pedestrian detection.</p>
+                        
+                        <h3>Mathematical Foundation</h3>
+                        <p>HOG computes the gradient magnitude and orientation at each pixel using finite differences:</p>
+                        <p>G<sub>x</sub> = H(x+1,y) - H(x-1,y)</p>
+                        <p>G<sub>y</sub> = H(x,y+1) - H(x,y-1)</p>
+                        <p>Magnitude: G = √(G<sub>x</sub>² + G<sub>y</sub>²)</p>
+                        <p>Orientation: θ = arctan(G<sub>y</sub>/G<sub>x</sub>)</p>
                         
                         <h3>How it works:</h3>
                         <ol>
-                            <li>Divides the image into small connected regions called cells</li>
-                            <li>For each cell, calculates a histogram of gradient directions</li>
-                            <li>Combines these histograms to create a feature vector for the entire image</li>
-                            <li>Uses this vector for object detection, typically with a classifier</li>
+                            <li><strong>Preprocessing:</strong> Normalize gamma and color to reduce illumination variations</li>
+                            <li><strong>Gradient computation:</strong> Calculate gradient magnitude and orientation for each pixel</li>
+                            <li><strong>Cell histograms:</strong> Divide image into cells and compute orientation histograms (typically 9 bins)</li>
+                            <li><strong>Block normalization:</strong> Group cells into larger blocks and normalize histograms to improve invariance</li>
+                            <li><strong>Descriptor formation:</strong> Concatenate all normalized histograms to form the final feature vector</li>
                         </ol>
+                        
+                        <div class="demo-illustration">
+                            <img src="{{ url_for('static', filename='images/illustrations/hog_gradient_computation.png') }}" alt="HOG Gradient Computation" class="illustration-image">
+                            <p class="image-caption">HOG gradient computation showing magnitude and orientation at each pixel</p>
+                        </div>
+                        
+                        <h3>HOG Descriptor Structure</h3>
+                        <p>Standard HOG parameters for pedestrian detection:</p>
+                        <ul>
+                            <li><strong>Cell size:</strong> 8×8 pixels</li>
+                            <li><strong>Block size:</strong> 2×2 cells (16×16 pixels)</li>
+                            <li><strong>Block stride:</strong> 8 pixels</li>
+                            <li><strong>Orientation bins:</strong> 9 bins (0° to 160°)</li>
+                        </ul>
+                        
+                        <div class="demo-illustration">
+                            <img src="{{ url_for('static', filename='images/illustrations/hog_descriptor_structure.png') }}" alt="HOG Descriptor Structure" class="illustration-image">
+                            <p class="image-caption">HOG descriptor structure showing cells, blocks, and histogram bins</p>
+                        </div>
                         
                         <h3>Characteristics:</h3>
                         <ul>
-                            <li>Divides image into cells and calculates gradient histograms</li>
-                            <li>Famous for pedestrian detection</li>
-                            <li>Not rotation or scale invariant</li>
+                            <li><strong>Descriptor Type:</strong> Dense descriptor that covers the entire image region</li>
+                            <li><strong>Invariance:</strong> Not rotation or scale invariant, but illumination invariant</li>
+                            <li><strong>Performance:</strong> Excellent for object detection, especially pedestrians</li>
+                            <li><strong>Computational Complexity:</strong> Moderate, depends on image size and cell parameters</li>
+                            <li><strong>Use cases:</strong> Pedestrian detection, object recognition, human detection in surveillance</li>
                         </ul>
+                        
+                        <div class="demo-illustration">
+                            <img src="{{ url_for('static', filename='images/illustrations/hog_pedestrian_detection.png') }}" alt="HOG Pedestrian Detection" class="illustration-image">
+                            <p class="image-caption">HOG pedestrian detection showing bounding boxes around detected people</p>
+                        </div>
                     </div>
                 </div>
 

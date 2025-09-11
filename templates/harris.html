@@ -40,6 +40,11 @@
                     <div class="demo-card-content">
                         <p>The Harris Corner Detector is a corner detection operator that is commonly used in computer vision algorithms to extract corners and infer features of an image. It works by detecting significant changes in intensity in all directions at a point, which indicates a corner.</p>
                         
+                        <h3>Mathematical Foundation</h3>
+                        <p>The Harris corner detector is based on the change in intensity when shifting a window in different directions. For a small shift (u,v), the change in intensity is defined as:</p>
+                        <p>E(u,v) = Σ<sub>x,y</sub> w(x,y) [I(x+u, y+v) - I(x,y)]²</p>
+                        <p>Where w(x,y) is a window function and I(x,y) is the image intensity at point (x,y).</p>
+                        
                         <h3>How it works:</h3>
                         <ol>
                             <li>Compute the gradient of the image in x and y directions</li>
@@ -48,12 +53,29 @@
                             <li>Use a score function to determine if the pixel is a corner, edge, or flat region</li>
                         </ol>
                         
+                        <div class="demo-illustration">
+                            <img src="{{ url_for('static', filename='images/illustrations/harris_corner_detection.png') }}" alt="Harris Corner Detection Visualization" class="illustration-image">
+                            <p class="image-caption">Visualization of Harris corner detection showing detected corners marked in red</p>
+                        </div>
+                        
+                        <h3>Harris Response Function</h3>
+                        <p>The Harris corner response R is calculated as:</p>
+                        <p>R = det(M) - k(trace(M))²</p>
+                        <p>Where M is the structure tensor, det(M) = λ₁λ₂, trace(M) = λ₁ + λ₂, and k is an empirical constant (typically 0.04-0.06).</p>
+                        
                         <h3>Characteristics:</h3>
                         <ul>
-                            <li>Finds corners using intensity changes</li>
-                            <li>Not scale-invariant, but fast and foundational</li>
-                            <li>Use cases: tracking, old-school computer vision</li>
+                            <li><strong>Detection Method:</strong> Finds corners using intensity changes in multiple directions</li>
+                            <li><strong>Invariance:</strong> Rotation invariant but not scale-invariant</li>
+                            <li><strong>Speed:</strong> Fast computation, making it suitable for real-time applications</li>
+                            <li><strong>Robustness:</strong> Foundational algorithm that works well for textured images</li>
+                            <li><strong>Use cases:</strong> Feature tracking, image registration, motion detection</li>
                         </ul>
+                        
+                        <div class="demo-illustration">
+                            <img src="{{ url_for('static', filename='images/illustrations/harris_response_function.png') }}" alt="Harris Response Function Graph" class="illustration-image">
+                            <p class="image-caption">Harris response function visualization showing corner, edge, and flat region classification</p>
+                        </div>
                     </div>
                 </div>
 

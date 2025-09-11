@@ -41,19 +41,33 @@
                         <p>In computer vision, feature detection and description is a fundamental task that involves identifying distinctive points or regions in images that can be used for various applications such as object recognition, image matching, and 3D reconstruction.</p>
                         
                         <h3>Feature Detectors</h3>
-                        <p>Find points of interest in an image, such as corners, edges, or blobs. These points are typically characterized by significant changes in intensity or texture.</p>
+                        <p>Find points of interest in an image, such as corners, edges, or blobs. These points are typically characterized by significant changes in intensity or texture. Good features are repeatable and distinctive, making them reliable for matching across different images.</p>
                         
                         <h3>Feature Descriptors</h3>
-                        <p>Provide a numerical representation of the appearance of these detected features, allowing for comparison between features in different images.</p>
+                        <p>Provide a numerical representation of the appearance of these detected features, allowing for comparison between features in different images. Descriptors should be invariant to transformations like scale, rotation, and illumination changes while being distinctive enough to differentiate between different features.</p>
+                        
+                        <div class="demo-illustration">
+                            <img src="{{ url_for('static', filename='images/illustrations/feature_detection_overview.png') }}" alt="Feature Detection Overview" class="illustration-image">
+                            <p class="image-caption">Overview of the feature detection and description process</p>
+                        </div>
                         
                         <h3>Why They Matter</h3>
                         <ul>
-                            <li><strong>Image Matching:</strong> Finding corresponding points between images</li>
+                            <li><strong>Image Matching:</strong> Finding corresponding points between images for stitching, registration, or tracking</li>
                             <li><strong>Object Recognition:</strong> Identifying objects regardless of position, scale, or orientation</li>
-                            <li><strong>Augmented Reality:</strong> Overlaying virtual objects on real-world scenes</li>
-                            <li><strong>Robotics:</strong> Navigation and object manipulation</li>
-                            <li><strong>Image Stitching:</strong> Creating panoramas from multiple images</li>
+                            <li><strong>Augmented Reality:</strong> Overlaying virtual objects on real-world scenes using feature correspondences</li>
+                            <li><strong>Robotics:</strong> Navigation and object manipulation through visual feature understanding</li>
+                            <li><strong>Image Stitching:</strong> Creating panoramas from multiple images by matching features</li>
+                            <li><strong>3D Reconstruction:</strong> Building 3D models from 2D images using feature correspondences</li>
                         </ul>
+                        
+                        <h3>Feature Matching Process</h3>
+                        <ol>
+                            <li><strong>Detection:</strong> Identify keypoints in each image using a feature detector</li>
+                            <li><strong>Description:</strong> Compute descriptors for each keypoint</li>
+                            <li><strong>Matching:</strong> Compare descriptors between images using distance metrics</li>
+                            <li><strong>Verification:</strong> Filter matches using geometric constraints (e.g., RANSAC)</li>
+                        </ol>
                     </div>
                 
                 <div class="demo-card">

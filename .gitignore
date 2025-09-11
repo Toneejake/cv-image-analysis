@@ -137,3 +137,22 @@ E-learning-1.0.0/
 
 # Obsidian files
 .obsidian/
+
+# Documentation files that shouldn't be in version control
+DEPLOYMENT.md
+PROJECT_SUMMARY.md
+FINAL_SUMMARY.md
+LOCAL_SETUP.md
+APPLICATION_RUNNING.md
+FULL_APPLICATION_RUNNING.md
+RUN_APPLICATION.md
+TROUBLESHOOTING.md
+project-structure.md
+
+# Sample files
+sample.html
+
+# Simple versions
+app_simple.py
+requirements-simple.txt
+verify_setup.py
