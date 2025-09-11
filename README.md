@@ -109,16 +109,3 @@ cv-image-analysis/
 └── assets/                # Sample images and documentation
     └── sample_images/     # Sample images for demos
 ```
-
-## Contributing
-
-Contributions are welcome! Please feel free to submit a Pull Request.
-
-## License
-
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
-
-## Acknowledgments
-
-- This project was created as part of a computer vision course assignment
-- Thanks to the OpenCV and Flask communities for their excellent documentation and resources
